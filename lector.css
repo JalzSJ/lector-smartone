@@ -1,0 +1,146 @@
+/* La lectora externa: el mismo aspecto que el diálogo del sistema
+   (src/app/shared/lector-camara/lector-camara.ts), sin Tailwind ni PrimeNG
+   porque esta página se publica sola. Siempre oscura, como una lectora. */
+
+:root {
+  --fondo: #020617;
+  --barra: #0f172a;
+  --texto: #f1f5f9;
+  --tenue: #94a3b8;
+  --verde: #34d399;
+  --verde-fuerte: #22c55e;
+  --rojo: #ef4444;
+  --ambar: #fcd34d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  background: var(--barra);
+}
+.marca { display: flex; align-items: center; gap: 10px; }
+.icono {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(52, 211, 153, 0.15); color: var(--verde);
+}
+.titulo { margin: 0; font-size: 15px; font-weight: 600; }
+.subtitulo { margin: 0; font-size: 11px; color: var(--tenue); }
+.cerrar {
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--texto); font-size: 18px;
+}
+.cerrar:active { background: rgba(255, 255, 255, 0.1); }
+
+.visor {
+  position: relative;
+  flex: 1;
+  min-height: 55dvh;
+  background: #000;
+  overflow: hidden;
+}
+.visor video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.ventana {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 0 0 200vmax rgba(2, 6, 23, 0.6);
+  transition: all 0.25s ease;
+}
+.esquina { position: absolute; width: 28px; height: 28px; border: 0 solid var(--verde); }
+.esquina.sup { top: -2px; border-top-width: 4px; }
+.esquina.inf { bottom: -2px; border-bottom-width: 4px; }
+.esquina.izq { left: -2px; border-left-width: 4px; }
+.esquina.der { right: -2px; border-right-width: 4px; }
+.esquina.sup.izq { border-top-left-radius: 12px; }
+.esquina.sup.der { border-top-right-radius: 12px; }
+.esquina.inf.izq { border-bottom-left-radius: 12px; }
+.esquina.inf.der { border-bottom-right-radius: 12px; }
+.ventana.ok .esquina { border-color: var(--verde-fuerte); }
+
+@keyframes laser-pulso {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.laser {
+  position: absolute;
+  background: var(--rojo);
+  box-shadow: 0 0 10px 3px rgba(239, 68, 68, 0.75);
+  border-radius: 9999px;
+  animation: laser-pulso 0.9s ease-in-out infinite;
+}
+.ventana.horizontal .laser { left: 4%; right: 4%; height: 2px; top: 50%; }
+.ventana.vertical .laser { top: 4%; bottom: 4%; width: 2px; left: 50%; }
+.ventana.ok .laser, .ventana.apagada .laser { display: none; }
+
+.estado {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 12px; text-align: center; font-size: 13px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.estado:empty { display: none; }
+
+.leido {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18px; text-align: center;
+  background: linear-gradient(to top, rgba(2, 44, 34, 0.95), transparent);
+  color: #6ee7b7; font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 22px; font-weight: 700; letter-spacing: 0.05em;
+}
+.leido[hidden] { display: none; }
+
+.mensaje {
+  margin: 0;
+  padding: 12px 16px 0;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--tenue);
+}
+.mensaje.error { color: #f87171; }
+
+.controles, .suelto {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+}
+.suelto[hidden] { display: none; }
+.control {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--texto);
+  font-size: 14px; font-weight: 500;
+}
+.control.activo { background: #10b981; border-color: var(--verde); color: #020617; }
+.control[hidden] { display: none; }
+.principal {
+  border: 0; border-radius: 12px;
+  padding: 14px 28px;
+  background: #10b981; color: #020617;
+  font-size: 16px; font-weight: 600;
+}
